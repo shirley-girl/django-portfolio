@@ -1,0 +1,436 @@
+{% extends "main.html" %} {% load static %} {% block title %}Shirley Mengesa — ICT Engineer & Django Developer{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section id="hero" class="min-vh-100 d-flex align-items-center position-relative overflow-hidden">
+    <div class="dots-pattern"></div>
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary rounded-pill px-3 py-2 mb-3">Available for opportunities</span>
+                <h1 class="display-4 fw-bold lh-1 mb-3">
+                    {% if about %} {{ about.name|default:"Shirley" }}<br><span class="text-primary">{{ about.name|default:"Mengesa" }}</span> {% else %} Shirley
+                    <br><span class="text-primary">Mengesa</span> {% endif %}
+                </h1>
+                <h3 class="fw-semibold text-secondary mb-3">
+                    {% if about %}{{ about.role|default:"ICT Support Engineer & Django Developer" }}{% else %}ICT Support Engineer & Django Developer{% endif %}
+                </h3>
+                <p class="lead text-secondary mb-4">
+                    {% if about %}{{ about.bio|default:"Building reliable systems, responsive web applications, and modern digital experiences using Django, PostgreSQL, networking, and IT support expertise."|linebreaksbr }}{% else %}Building reliable systems, responsive
+                    web applications, and modern digital experiences using Django, PostgreSQL, networking, and IT support expertise.{% endif %}
+                </p>
+                <div class="d-flex gap-3 mb-4">
+                    <a href="#projects" class="btn btn-primary px-4">View Projects</a>
+                    <a href="#contact" class="btn btn-outline-light px-4">Contact Me</a>
+                </div>
+                <div class="d-flex gap-4 text-secondary">
+                    <div><span class="fs-4 fw-bold text-primary">95%</span><br><small>Helpdesk Satisfaction</small></div>
+                    <div><span class="fs-4 fw-bold text-primary">100%</span><br><small>Data Recovery Rate</small></div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center position-relative">
+                {% if about and about.photo %}
+                <img src="{{ about.photo.url }}" alt="{{ about.name }}" class="hero-img"> {% else %}
+                <img src="{% static 'image/Profile.jpeg' %}" alt="Shirley Mengesa" class="hero-img"> {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5 bg-body-tertiary">
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <span class="text-primary fw-semibold text-uppercase small">About Me</span>
+                <h2 class="display-6 fw-bold">ICT Professional & Web Developer</h2>
+            </div>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-lg-7">
+                <p class="text-secondary mb-3">
+                    {% if about %}{{ about.bio|default:"I'm a results-driven ICT professional with hands-on experience in hardware and software installation, configuration, troubleshooting, and end-user support."|linebreaksbr }}{% else %}I'm a results-driven ICT professional
+                    with hands-on experience in hardware and software installation, configuration, troubleshooting, and end-user support.{% endif %}
+                </p>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3 text-center">
+                    <div class="col-6 col-sm-3"><span class="fs-3 fw-bold text-primary d-block">30%</span><small class="text-secondary">Reduced avg. system downtime</small></div>
+                    <div class="col-6 col-sm-3"><span class="fs-3 fw-bold text-primary d-block">50+</span><small class="text-secondary">Users supported in pilot deployment</small></div>
+                    <div class="col-6 col-sm-3"><span class="fs-3 fw-bold text-primary d-block">&lt;2hr</span><small class="text-secondary">Average ticket response time</small></div>
+                    <div class="col-6 col-sm-3"><span class="fs-3 fw-bold text-primary d-block">40%</span><small class="text-secondary">Reduced manual request handling</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education & Contact Info -->
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <span class="text-primary fw-semibold text-uppercase small">Education</span> {% if education %} {% for edu in education %}
+                <h4 class="fw-bold mb-2">{{ edu.institution }}</h4>
+                <p class="mb-2">{{ edu.degree }}</p>
+                {% if edu.grade %}
+                <p class="text-secondary mb-3">{{ edu.grade }}</p>{% endif %} {% if edu.coursework %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for course in edu.coursework.split|slice:":6" %}
+                    <span class="badge bg-primary bg-opacity-10 text-primary">{{ course }}</span> {% endfor %}
+                </div>
+                {% endif %} {% endfor %} {% else %}
+                <h4 class="fw-bold mb-2">Technical University of Kenya</h4>
+                <p class="mb-2">B.Tech — Electrical & Electronics Engineering</p>
+                <p class="text-secondary mb-3">Second Class Upper Division</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-primary bg-opacity-10 text-primary">Networking Fundamentals</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary">Information Security</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary">IT Support Operations</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary">IoT</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary">Operating Systems</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary">AI & Machine Learning</span>
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <div class="card border-0 p-4 bg-body h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="fs-4">📍</span>
+                        <div><strong>Location</strong><br><small class="text-secondary">{% if about %}{{ about.location|default:"Roysambu, Nairobi, Kenya" }}{% else %}Roysambu, Nairobi, Kenya{% endif %}</small></div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="fs-4">📧</span>
+                        <div><strong>Email</strong><br><small class="text-secondary">{% if about %}{{ about.email|default:"mengesashirley@gmail.com" }}{% else %}mengesashirley@gmail.com{% endif %}</small></div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="fs-4">📞</span>
+                        <div><strong>Phone</strong><br><small class="text-secondary">{% if about %}{{ about.phone|default:"+254 742 448 453" }}{% else %}+254 742 448 453{% endif %}</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold text-uppercase small">Technical Skills</span>
+            <h2 class="display-6 fw-bold">What I Work With</h2>
+            <p class="text-secondary mx-auto" style="max-width:600px">A broad skill set spanning IT infrastructure, web development, networking, and database management.</p>
+        </div>
+        <div class="row g-4">
+            {% if categories %} {% for category in categories %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">{{ category.icon|default:"🔧" }}</div>
+                    <h5 class="fw-bold">{{ category.name }}</h5>
+                    {% for skill in category.skills.all %} {% if forloop.first %}
+                    <p class="text-secondary small">{{ skill.description }}</p>
+                    <div class="mt-auto">
+                        {% if skill.tags %} {% for tag in skill.tags.split %}
+                        <span class="badge bg-primary bg-opacity-10 text-primary me-1">{{ tag }}</span> {% endfor %} {% endif %}
+                    </div>
+                    {% endif %} {% endfor %}
+                </div>
+            </div>
+            {% endfor %} {% else %}
+            <!-- Fallback static content -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">🖥️</div>
+                    <h5 class="fw-bold">ICT Support & System Admin</h5>
+                    <p class="text-secondary small">Windows installation, hardware repairs, printer & peripheral setup, antivirus & firmware management.</p>
+                    <div class="mt-auto"><span class="badge bg-primary bg-opacity-10 text-primary me-1">Windows</span><span class="badge bg-primary bg-opacity-10 text-primary me-1">Hardware</span><span class="badge bg-primary bg-opacity-10 text-primary">Firmware</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">🌐</div>
+                    <h5 class="fw-bold">Networking</h5>
+                    <p class="text-secondary small">LAN/Wi-Fi configuration & troubleshooting, network performance monitoring. Advancing via CompTIA Network+.</p>
+                    <div class="mt-auto"><span class="badge bg-primary bg-opacity-10 text-primary me-1">LAN</span><span class="badge bg-primary bg-opacity-10 text-primary me-1">Wi-Fi</span><span class="badge bg-primary bg-opacity-10 text-primary">CompTIA Net+</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">🎫</div>
+                    <h5 class="fw-bold">Helpdesk & Remote Support</h5>
+                    <p class="text-secondary small">Ticket management & reporting using Zendesk, Zoho Desk, M-Vend. Remote troubleshooting via AnyDesk.</p>
+                    <div class="mt-auto"><span class="badge bg-primary bg-opacity-10 text-primary me-1">Zendesk</span><span class="badge bg-primary bg-opacity-10 text-primary me-1">Zoho Desk</span><span class="badge bg-primary bg-opacity-10 text-primary">AnyDesk</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">🗄️</div>
+                    <h5 class="fw-bold">Database & Web Apps</h5>
+                    <p class="text-secondary small">PostgreSQL database design & management. Django web application development from design to deployment.</p>
+                    <div class="mt-auto"><span class="badge bg-primary bg-opacity-10 text-primary me-1">PostgreSQL</span><span class="badge bg-primary bg-opacity-10 text-primary me-1">Django</span><span class="badge bg-primary bg-opacity-10 text-primary">Python</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">☁️</div>
+                    <h5 class="fw-bold">Backup & Recovery</h5>
+                    <p class="text-secondary small">Cloud and physical offsite backup execution. Disaster recovery testing with 100% data recovery in all test scenarios.</p>
+                    <div class="mt-auto"><span class="badge bg-primary bg-opacity-10 text-primary me-1">Cloud Backup</span><span class="badge bg-primary bg-opacity-10 text-primary">Disaster Recovery</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="fs-1 mb-2">🔧</div>
+                    <h5 class="fw-bold">Programming & Tools</h5>
+                    <p class="text-secondary small">Python scripting & automation, Git & GitHub version control, ISO compliance documentation.</p>
+                    <div class="mt-auto"><span class="badge bg-primary bg-opacity-10 text-primary me-1">Python</span><span class="badge bg-primary bg-opacity-10 text-primary me-1">Git</span><span class="badge bg-primary bg-opacity-10 text-primary">GitHub</span></div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="py-5 bg-body-tertiary">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold text-uppercase small">Work Experience</span>
+            <h2 class="display-6 fw-bold">Professional Journey</h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% if experiences %} {% for job in experiences %}
+                <div class="card card-hover border-0 p-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h4 class="fw-bold mb-1">{{ job.role }}</h4>
+                            <p class="text-primary mb-0">{{ job.company }}</p>
+                        </div>
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                                {{ job.start_date|date:"M Y" }} – {% if job.is_current or not job.end_date %}Present{% else %}{{ job.end_date|date:"M Y" }}{% endif %}
+                            </span>
+                    </div>
+                    <ul class="list-unstyled text-secondary small mt-3">
+                        {% for bullet in job.description.splitlines %} {% if bullet %}
+                        <li class="mb-2">▹ {{ bullet }}</li>{% endif %} {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %} {% else %}
+                <!-- Fallback static content -->
+                <div class="card card-hover border-0 p-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h4 class="fw-bold mb-1">IT Systems Technician</h4>
+                            <p class="text-primary mb-0">Digireg Kenya</p>
+                        </div>
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">Jul 2025 – Feb 2026</span>
+                    </div>
+                    <ul class="list-unstyled text-secondary small mt-3">
+                        <li class="mb-2">▹ Configured laptops and PCs, installed financial software, resolved hardware and software issues to maintain operational continuity.</li>
+                        <li class="mb-2">▹ Managed user support requests via call support and ticketing systems, consistently achieving response times under two hours.</li>
+                        <li class="mb-2">▹ Administered helpdesk tickets and generated performance reports using Zendesk, Zoho Desk, and M-Vend.</li>
+                        <li class="mb-2">▹ Performed antivirus updates, firmware upgrades, patch management, and routine system maintenance.</li>
+                        <li class="mb-2">▹ Executed cloud and physical offsite data backup procedures — achieved 100% data recovery in all test scenarios.</li>
+                        <li class="mb-2">▹ Developed a PostgreSQL-based access event logging system to enhance system traceability and compliance reporting.</li>
+                        <li>▹ Drafted a technical design proposal for upgrading the office biometric access control system with real-time monitoring.</li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold text-uppercase small">GitHub Projects</span>
+            <h2 class="display-6 fw-bold">Things I've Built</h2>
+            <p class="text-secondary mx-auto" style="max-width:600px">A selection of projects from my GitHub — ranging from Django web platforms to foundational HTML/CSS work.</p>
+        </div>
+        <div class="row g-4">
+            {% if projects %} {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fs-2">
+                                {% if "Recycle" in project.title %}♻️{% elif "Work" in project.title %}💼{% elif "Structure" in project.title %}🏗️{% elif "Django 101" in project.title %}🐍{% elif "Animal" in project.title %}🐾{% elif "Arts" in project.title %}🎨{% else %}📦{% endif %}
+                            </span> {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a> {% endif %}
+                    </div>
+                    <h5 class="fw-bold">{{ project.title }}</h5>
+                    <p class="text-secondary small mb-3">{{ project.description|truncatewords:20 }}</p>
+                    {% if project.tags %}
+                    <div>
+                        {% for tag in project.tags.split %}
+                        <span class="badge bg-primary bg-opacity-10 text-primary me-1">{{ tag }}</span> {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %} {% else %}
+            <!-- Fallback static content -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3"><span class="fs-2">♻️</span><a href="https://github.com/shirley-girl/RecycleLink" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a></div>
+                    <h5 class="fw-bold">RecycleLink</h5>
+                    <p class="text-secondary small mb-3">A Django-based web application connecting users, landlords, and garbage collectors with nearby recycling companies.</p><span class="badge bg-primary bg-opacity-10 text-primary">Python</span> <span class="badge bg-primary bg-opacity-10 text-primary">Featured</span></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3"><span class="fs-2">💼</span><a href="https://github.com/shirley-girl/WorkConnect" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a></div>
+                    <h5 class="fw-bold">WorkConnect</h5>
+                    <p class="text-secondary small mb-3">A Django-based job portal connecting job seekers with employers.</p><span class="badge bg-primary bg-opacity-10 text-primary">Python</span> <span class="badge bg-primary bg-opacity-10 text-primary">Public</span></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3"><span class="fs-2">🏗️</span><a href="https://github.com/shirley-girl/Django-structure" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a></div>
+                    <h5 class="fw-bold">Django Structure</h5>
+                    <p class="text-secondary small mb-3">Django 101 including full CRUD operations.</p><span class="badge bg-primary bg-opacity-10 text-primary">Python</span> <span class="badge bg-primary bg-opacity-10 text-primary">Public</span></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3"><span class="fs-2">🐍</span><a href="https://github.com/shirley-girl/Django-101Basic-intro-to-Django" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a></div>
+                    <h5 class="fw-bold">Django 101</h5>
+                    <p class="text-secondary small mb-3">Basic introduction to Django framework.</p><span class="badge bg-primary bg-opacity-10 text-primary">Python</span> <span class="badge bg-primary bg-opacity-10 text-primary">Public</span></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3"><span class="fs-2">🐾</span><a href="https://github.com/shirley-girl/Animal-Portfolio" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a></div>
+                    <h5 class="fw-bold">Animal Portfolio</h5>
+                    <p class="text-secondary small mb-3">HTML and CSS fundamentals project.</p><span class="badge bg-primary bg-opacity-10 text-primary">CSS</span> <span class="badge bg-primary bg-opacity-10 text-primary">Public</span></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 border-0 p-4">
+                    <div class="d-flex justify-content-between mb-3"><span class="fs-2">🎨</span><a href="https://github.com/shirley-girl/Beautiful_Arts" target="_blank" class="text-secondary fs-5"><i class="fas fa-external-link-alt"></i></a></div>
+                    <h5 class="fw-bold">Beautiful Arts</h5>
+                    <p class="text-secondary small mb-3">Bootstrap 101 with SASS customization.</p><span class="badge bg-primary bg-opacity-10 text-primary">HTML</span> <span class="badge bg-primary bg-opacity-10 text-primary">Forked</span></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="https://github.com/shirley-girl" target="_blank" class="btn btn-primary px-4">View all on GitHub ↗</a>
+        </div>
+    </div>
+</section>
+
+<!-- Education/Certifications Section -->
+<section id="education" class="py-5 bg-body-tertiary">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold text-uppercase small">Certifications & Training</span>
+            <h2 class="display-6 fw-bold">Credentials</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% if certificates %} {% for cert in certificates %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 p-4 text-center h-100 card-hover">
+                    <div class="fs-2 mb-2">{{ cert.icon|default:"📜" }}</div>
+                    <h6 class="fw-bold">{{ cert.title }}</h6>
+                    {% if cert.issuer %}
+                    <p class="text-secondary small mb-0">{{ cert.issuer }}{% if cert.year %} · {{ cert.year }}{% endif %}</p>{% endif %} {% if cert.description %}
+                    <p class="text-secondary small mt-2">{{ cert.description|truncatewords:15 }}</p>{% endif %}
+                </div>
+            </div>
+            {% endfor %} {% else %}
+            <!-- Fallback static content -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 p-4 text-center h-100 card-hover">
+                    <div class="fs-2 mb-2">💻</div>
+                    <h6 class="fw-bold">Basic Computer Packages</h6>
+                    <p class="text-secondary small mb-0">Microsoft Office Suite, Windows OS, Computer Security & Maintenance · 2020</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 p-4 text-center h-100 card-hover">
+                    <div class="fs-2 mb-2">⚙️</div>
+                    <h6 class="fw-bold">Certificate of Participation</h6>
+                    <p class="text-secondary small mb-0">Technical seminar on pump technology — Ebara Pumps E.A & Nikola Foundation · 2025</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 p-4 text-center h-100 card-hover">
+                    <div class="fs-2 mb-2">💡</div>
+                    <h6 class="fw-bold">Design Thinking Hackathon</h6>
+                    <p class="text-secondary small mb-0">Collaborated in a team to develop and present a technical project to judges — Riara University · 2025</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 p-4 text-center h-100 card-hover">
+                    <div class="fs-2 mb-2">🏛️</div>
+                    <h6 class="fw-bold">Student Delegate</h6>
+                    <p class="text-secondary small mb-0">Represented student interests — Technical University of Kenya Elections · 2024–2025</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold text-uppercase small">Get In Touch</span>
+            <h2 class="display-6 fw-bold">Let's Work Together</h2>
+            <p class="text-secondary mx-auto" style="max-width:600px">Open to IT support roles, Django development opportunities, and freelance web projects. Feel free to reach out!</p>
+        </div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-5">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row g-5 justify-content-center">
+            <div class="col-lg-5">
+                <div class="row g-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2"><i class="fas fa-envelope fs-5"></i></div>
+                            <div><strong>Email</strong><br><small class="text-secondary">mengesashirley@gmail.com</small></div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2"><i class="fas fa-phone fs-5"></i></div>
+                            <div><strong>Phone</strong><br><small class="text-secondary">+254 742 448 453</small></div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2"><i class="fab fa-github fs-5"></i></div>
+                            <div><strong>GitHub</strong><br><small class="text-secondary">github.com/shirley-girl</small></div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2"><i class="fas fa-map-marker-alt fs-5"></i></div>
+                            <div><strong>Location</strong><br><small class="text-secondary">Roysambu, Nairobi, Kenya</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <form class="card border-0 p-4 bg-body-tertiary" method="POST" action="#contact">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label> {{ form.name }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label> {{ form.email }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label> {{ form.message }}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Send Message →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
